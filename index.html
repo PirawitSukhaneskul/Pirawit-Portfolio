@@ -26,7 +26,7 @@ button{cursor:pointer;font-family:inherit}
   --bg2:#ECEAE4;
   --dark:#1A1918;
   --mid:#5A5854;
-  --light:#9A9890;
+  --light:#6B6963;
   --border:#DCDAD4;
   --serif:'Roboto','Noto Sans Thai',sans-serif;
   --sans:'Roboto',sans-serif;
@@ -75,6 +75,8 @@ button{cursor:pointer;font-family:inherit}
 ══════════════════════════════════════ */
 .page{display:none;min-height:100vh;min-height:100dvh;padding-top:var(--nav-h)}
 .page.active{display:block}
+.page:focus{outline:none}
+body[data-page="contact"] .contact-rail{display:none}
 .page-fade{animation:fadeIn .3s ease-out both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
@@ -187,6 +189,7 @@ footer span,.footer-link{font-size:11px;font-weight:300;letter-spacing:.04em}
 .lab-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s}
 a.lab-card{cursor:pointer}
 a.lab-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(26,25,24,.13);border-color:#cfccc4}
+[data-nav]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 a.lab-card:focus-visible{outline:2px solid var(--dark);outline-offset:3px}
 .lab-card.is-dev{cursor:default}
 .lab-browser{background:#1a1f2e}
@@ -335,6 +338,8 @@ a.lab-card:hover .lab-cta{transform:translateX(4px)}
 .aside-card-title{font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--light);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
 .aside-card p,.aside-card li{font-size:12.5px;font-weight:300;color:var(--mid);line-height:1.75}
 .aside-card ul{list-style:none}
+.aside-card a{border-bottom:1px solid var(--border);transition:border-color .2s,color .2s}
+.aside-card a:hover{color:var(--dark);border-color:var(--dark)}
 .aside-card ul li::before{content:'—';margin-right:8px;color:var(--border)}
 /* CV sections */
 .cv-section{padding:72px var(--pad);border-bottom:1px solid var(--border)}
@@ -397,6 +402,22 @@ p{text-wrap:pretty}
 .aw-name{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--dark)}
 .aw-detail{font-size:11.5px;font-weight:300;color:var(--mid);text-align:right;max-width:260px;line-height:1.5}
 /* Download CTA */
+.ref-card{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:56px;align-items:center}
+.ref-quote{margin:0;max-width:34em;font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);font-weight:300;line-height:1.5;color:var(--dark);text-wrap:pretty}
+.ref-quote p+p{margin-top:18px}
+.ref-by{margin-top:28px;font-size:13.5px;font-weight:300;color:var(--mid);line-height:1.7}
+.ref-by strong{font-weight:500;color:var(--dark)}
+.ref-ctx{margin-top:6px;font-size:13px;font-weight:300;color:var(--mid);line-height:1.85;max-width:62ch;text-wrap:pretty}
+.ref-doc{display:block;border:1px solid var(--border);background:#fff;transition:border-color .2s}
+.ref-doc:hover{border-color:var(--dark)}
+.ref-doc:focus-visible{outline:2px solid var(--dark);outline-offset:3px}
+.ref-doc img{display:block;width:100%;height:auto;aspect-ratio:910/1287}
+.ref-doc-label{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;border-top:1px solid var(--border);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dark)}
+@media(max-width:760px){.ref-card{grid-template-columns:1fr;gap:32px}.ref-doc{max-width:180px}}
+.pd-credit-quote{margin:20px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--dark);font-size:14px;font-weight:300;font-style:italic;color:var(--dark);line-height:1.8;text-wrap:pretty}
+.pd-credit-quote-by{display:block;margin-top:8px;font-size:12px;font-style:normal;color:var(--mid)}
+.pd-credit-quote a{border-bottom:1px solid var(--border);transition:border-color .2s}
+.pd-credit-quote a:hover{border-color:var(--dark)}
 .cv-download-bar{background:var(--dark);padding:48px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cvd-text{font-family:var(--serif);font-size:26px;font-weight:300;color:#fff;letter-spacing:-.01em}
 .cvd-sub{font-size:12px;font-weight:300;color:rgba(255,255,255,.45);margin-top:4px}
@@ -447,6 +468,21 @@ p{text-wrap:pretty}
 .pf-submit:hover{background:rgba(255,255,255,.86);transform:translateY(-1px)}
 .pf-note{font-size:11.5px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.42)}
 .pf-status{font-size:12.5px;font-weight:400;line-height:1.7;color:#9ce6a8}
+.pa-owner{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.pa-owner summary{cursor:pointer;font-size:11.5px;color:rgba(255,255,255,.55);width:max-content}
+.pa-owner summary:hover{color:#fff}
+.pa-owner summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pa-login{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pa-login-row{display:flex;gap:10px}
+.pa-login-row .pf-input{flex:1;min-width:0}
+.pa-count{font-size:12px;color:rgba(255,255,255,.55);margin:18px 0 8px}
+.pa-item{border-top:1px solid rgba(255,255,255,.12);padding:14px 0}
+.pa-item-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.pa-item-head strong{font-weight:500}
+.pa-item-date{font-size:11.5px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.pa-item a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+.pa-item-msg{margin-top:6px;font-size:13px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.75);white-space:pre-wrap;text-wrap:pretty}
+.pa-item-meta{margin-top:6px;font-size:12px;color:rgba(255,255,255,.6)}
 @media(max-width:640px){
   .partner-page{padding:calc(var(--nav-h) + 40px) var(--pad) 96px}
   .partner-panel{padding:34px 22px 28px}
@@ -672,7 +708,6 @@ p{text-wrap:pretty}
         <div class="section-label">Selected Work</div>
         <h2 class="featured-title">Recent Projects</h2>
       </div>
-      <button class="btn-outline" data-nav="projects">View All Projects →</button>
     </div>
     <div class="featured-grid">
       <div class="feat-card" data-nav="project-uk">
@@ -825,9 +860,8 @@ p{text-wrap:pretty}
             <span class="lab-browser-dot" style="background:#28c840"></span>
             <span class="lab-browser-url">win-architect.com/bim-dashboard</span>
           </div>
-          <div class="lab-shot lab-embed">
+          <div class="lab-shot">
             <img src="img/optimized/bim-dashboard-uc1.jpg" alt="4D–6D BIM Dashboard — UC1 4D scheduling view: construction scenario comparison and WBS Gantt chart" loading="lazy">
-            <iframe class="lab-iframe" data-src="bim-dashboard/" title="4D–6D BIM Dashboard live preview" loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
           </div>
         </div>
         <div class="lab-body">
@@ -871,9 +905,8 @@ p{text-wrap:pretty}
             <span class="lab-browser-dot" style="background:#28c840"></span>
             <span class="lab-browser-url">win-architect.com/renovate-planner</span>
           </div>
-          <div class="lab-shot lab-embed">
-            <div class="lab-shot-fallback" style="display:flex"><span class="lsf-icon">🏠</span><span class="lsf-text">Renovation Planner</span></div>
-            <iframe class="lab-iframe" data-src="renovate-planner/" title="Renovation Planner live preview" loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+          <div class="lab-shot">
+            <img src="img/optimized/lab-renovate-planner.jpg" alt="Renovation Planner preview" width="700" height="450" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="lab-body">
@@ -894,9 +927,8 @@ p{text-wrap:pretty}
             <span class="lab-browser-dot" style="background:#28c840"></span>
             <span class="lab-browser-url">win-architect.com/wall-moisture</span>
           </div>
-          <div class="lab-shot lab-embed">
-            <div class="lab-shot-fallback" style="display:flex"><span class="lsf-icon">💧</span><span class="lsf-text">Wall Moisture Check</span></div>
-            <iframe class="lab-iframe" data-src="wall-moisture/" title="Wall Moisture Check live preview" loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+          <div class="lab-shot">
+            <img src="img/optimized/lab-wall-moisture.jpg" alt="Wall Moisture Check preview" width="700" height="450" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="lab-body">
@@ -917,9 +949,8 @@ p{text-wrap:pretty}
             <span class="lab-browser-dot" style="background:#28c840"></span>
             <span class="lab-browser-url">win-architect.com/ac-btu</span>
           </div>
-          <div class="lab-shot lab-embed">
-            <div class="lab-shot-fallback" style="display:flex"><span class="lsf-icon">❄️</span><span class="lsf-text">AC Sizing</span></div>
-            <iframe class="lab-iframe" data-src="ac-btu/" title="AC Sizing live preview" loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+          <div class="lab-shot">
+            <img src="img/optimized/lab-ac-btu.jpg" alt="AC Sizing (BTU) preview" width="700" height="450" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="lab-body">
@@ -940,9 +971,8 @@ p{text-wrap:pretty}
             <span class="lab-browser-dot" style="background:#28c840"></span>
             <span class="lab-browser-url">win-architect.com/building-laws</span>
           </div>
-          <div class="lab-shot lab-embed">
-            <div class="lab-shot-fallback" style="display:flex"><span class="lsf-icon">⚖️</span><span class="lsf-text">Thai Building Laws</span></div>
-            <iframe class="lab-iframe" data-src="building-laws/" title="Thai Building Laws live preview" loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+          <div class="lab-shot">
+            <img src="img/optimized/lab-building-laws.jpg" alt="Thai Building Laws preview" width="700" height="450" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="lab-body">
@@ -1394,6 +1424,10 @@ p{text-wrap:pretty}
         Founders, Cometa Architects — design and build studio
       </div>
       <div class="pd-credit-role">Developed collaboratively across both phases. My contribution covered design development, production drawings — plans, sections, elevations, material schedules and FF&amp;E layouts — and the rendered visualisations used to test the material and lighting proposals with the client.</div>
+      <blockquote class="pd-credit-quote">
+        “…strong commitment, organization, and attention to detail.”
+        <span class="pd-credit-quote-by">Faidra Matziaraki · <a href="Pirawit_Recommendation_Cometa_2026.pdf" target="_blank" rel="noopener">Full letter (PDF)</a></span>
+      </blockquote>
     </div>
   </div>
 
@@ -1571,7 +1605,7 @@ p{text-wrap:pretty}
 
   <!-- ⑤ Construction site and LRV -->
   <div class="pd-plan-grid" style="margin-top:3px">
-    <img loading="lazy" decoding="async" class="wide" src="img/optimized/workplace-construction-site.png" alt="Construction site — pre-fit-out condition at FYI Center Bangkok" style="object-fit:cover"/>
+    <img loading="lazy" decoding="async" class="wide" src="img/optimized/workplace-construction-site.jpg" alt="Construction site — pre-fit-out condition at FYI Center Bangkok" style="object-fit:cover"/>
     <img loading="lazy" decoding="async" class="wide" src="img/optimized/workplace-material-lrv.png" alt="Material Light Reflectance Value (LRV) schedule for LEED credit compliance"/>
   </div>
   <div class="pd-img-caption">Left: Construction site — pre-fit-out condition at FYI Center · Right: Material LRV schedule for LEED credit compliance</div>
@@ -1805,9 +1839,9 @@ p{text-wrap:pretty}
       <div class="about-sidebar">
         <div class="aside-card">
           <div class="aside-card-title">Contact</div>
-          <p>pirawit.win@gmail.com</p>
-          <p style="margin-top:6px">+66 84 532 6868</p>
-          <p style="margin-top:6px">linkedin.com/in/pirawitsuk</p>
+          <p><a href="mailto:pirawit.win@gmail.com">pirawit.win@gmail.com</a></p>
+          <p style="margin-top:6px"><a href="tel:+66845326868">+66 84 532 6868</a></p>
+          <p style="margin-top:6px"><a href="https://www.linkedin.com/in/pirawitsuk" target="_blank" rel="noopener">linkedin.com/in/pirawitsuk</a></p>
         </div>
         <div class="aside-card">
           <div class="aside-card-title">Languages</div>
@@ -1933,6 +1967,27 @@ p{text-wrap:pretty}
     </div>
   </div>
 
+  <!-- Reference letter — Cometa Architects -->
+  <div class="cv-section" id="references">
+    <div class="cv-section-head">
+      <span class="cv-section-num">03</span>
+      <h2 class="cv-section-title">References</h2>
+    </div>
+    <div class="ref-card">
+      <div>
+        <blockquote class="ref-quote">
+          <p>“He is a talented young architect: adaptable, curious, participative, and always willing to learn, contribute, and find solutions.”</p>
+        </blockquote>
+        <div class="ref-by"><strong>Faidra Matziaraki</strong> · Founder, <a href="https://cometaarchitects.com/about/" target="_blank" rel="noopener">Cometa Architects</a>, Barcelona</div>
+        <p class="ref-ctx">Internship, 2026 · UK house extension, Barcelona interior renovation</p>
+      </div>
+      <a class="ref-doc" href="Pirawit_Recommendation_Cometa_2026.pdf" target="_blank" rel="noopener" aria-label="Open the full recommendation letter from Cometa Architects (PDF, 1 page)">
+        <img loading="lazy" decoding="async" src="img/optimized/cometa-letter.jpg" alt="First page of the recommendation letter on Cometa Architects letterhead" width="910" height="1287"/>
+        <span class="ref-doc-label"><span>Full letter</span><span aria-hidden="true">PDF ↗</span></span>
+      </a>
+    </div>
+  </div>
+
   <!-- Download CV -->
   <div class="cv-download-bar">
     <div>
@@ -2004,6 +2059,18 @@ p{text-wrap:pretty}
       <strong>ไฟล์แนบต้องกดแนบอีกครั้งในหน้าต่างอีเมลที่เปิดขึ้น</strong> (เว็บนี้เป็น static site จึงส่งไฟล์เข้าเซิร์ฟเวอร์เองไม่ได้)<br>
       Sending opens your email app with the message pre-filled — please re-attach the file there.</p>
     </form>
+    <details class="pa-owner" id="paOwner">
+      <summary>ดูรายชื่อที่กรอก / Owner view</summary>
+      <form class="pa-login" id="paLogin">
+        <label class="pf-label" for="paPass">รหัสผ่าน / Password</label>
+        <div class="pa-login-row">
+          <input class="pf-input" type="password" id="paPass" autocomplete="current-password" required/>
+          <button class="pf-file-btn" type="submit">ดูรายชื่อ / Show</button>
+        </div>
+        <p class="pf-status" id="paStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="pa-list" id="paList"></div>
+    </details>
     </div>
   </div>
   <footer>
@@ -2032,7 +2099,7 @@ p{text-wrap:pretty}
         <span class="ci-label">Phone</span>
         <span class="ci-val">+66 84 532 6868</span>
       </a>
-      <a href="https://linkedin.com/in/pirawitsuk" target="_blank" class="contact-item" style="display:flex">
+      <a href="https://linkedin.com/in/pirawitsuk" target="_blank" rel="noopener" class="contact-item" style="display:flex">
         <span class="ci-label">LinkedIn</span>
         <span class="ci-val">linkedin.com/in/pirawitsuk</span>
       </a>
@@ -2217,6 +2284,72 @@ p{text-wrap:pretty}
       }
     });
     partnerForm.addEventListener('input', e => e.target.classList.remove('invalid'));
+
+    /* Owner view: the password is checked by the Apps Script, never stored here. */
+    const paLogin = document.getElementById('paLogin');
+    const paStatus = document.getElementById('paStatus');
+    const paList = document.getElementById('paList');
+    const paErrors = {
+      'wrong password': 'รหัสไม่ถูกต้อง / Wrong password',
+      'locked': 'ลองผิดหลายครั้ง ล็อกไว้ 15 นาที / Locked for 15 minutes',
+      'not set up': 'ยังไม่ได้ตั้งรหัสใน Apps Script (ADMIN_PASSWORD)'
+    };
+    function paEl(tag, cls, text) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text != null) el.textContent = text;
+      return el;
+    }
+    paLogin.addEventListener('submit', async e => {
+      e.preventDefault();
+      paList.replaceChildren();
+      paStatus.style.color = '#e2725b';
+      if (!PARTNER_ENDPOINT) {
+        paStatus.textContent = 'ยังไม่ได้เชื่อม Google Sheet (PARTNER_ENDPOINT ว่าง) / Sheet not connected yet';
+        return;
+      }
+      const btn = paLogin.querySelector('button');
+      btn.disabled = true;
+      paStatus.style.color = 'rgba(255,255,255,.6)';
+      paStatus.textContent = 'กำลังโหลด… / Loading…';
+      try {
+        const res = await fetch(PARTNER_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'list', password: document.getElementById('paPass').value })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'failed');
+        document.getElementById('paPass').value = '';
+        paStatus.textContent = '';
+        paList.append(paEl('p', 'pa-count', data.rows.length + ' รายการ / entries'));
+        data.rows.forEach(r => {
+          const item = paEl('div', 'pa-item');
+          const head = paEl('div', 'pa-item-head');
+          const who = paEl('span');
+          who.append(paEl('strong', '', r.firstName + ' ' + r.lastName), ' · ');
+          const mail = paEl('a', '', r.email);
+          mail.href = 'mailto:' + encodeURI(r.email);
+          who.append(mail);
+          const d = new Date(r.received);
+          head.append(who, paEl('span', 'pa-item-date', isNaN(d) ? r.received : d.toLocaleString('th-TH')));
+          item.append(head, paEl('p', 'pa-item-msg', r.message));
+          if (r.fileUrl && /^https:\/\/drive\.google\.com\//.test(r.fileUrl)) {
+            const meta = paEl('p', 'pa-item-meta', 'ไฟล์: ');
+            const a = paEl('a', '', r.fileName || 'file');
+            a.href = r.fileUrl; a.target = '_blank'; a.rel = 'noopener';
+            meta.append(a);
+            item.append(meta);
+          }
+          paList.append(item);
+        });
+      } catch (err) {
+        paStatus.style.color = '#e2725b';
+        paStatus.textContent = paErrors[err.message] || 'โหลดไม่สำเร็จ / Could not load';
+      } finally {
+        btn.disabled = false;
+      }
+    });
   }
 
   /* ─── NAV THEME ─── */
@@ -2242,7 +2375,7 @@ p{text-wrap:pretty}
   /* ─── ROUTER ─── */
   let currentPage = 'home';
 
-  function navigate(target) {
+  function navigate(target, push = true) {
     if (!target) return;
 
     /* "lab" is a section on the home page, not a separate page */
@@ -2251,7 +2384,7 @@ p{text-wrap:pretty}
         const sec = document.getElementById('lab');
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
-      if (currentPage !== 'home') { navigate('home'); setTimeout(goScroll, 120); }
+      if (currentPage !== 'home') { navigate('home', push); setTimeout(goScroll, 120); }
       else goScroll();
       document.querySelectorAll('.nav-links a').forEach(a =>
         a.classList.toggle('active', a.dataset.nav === 'lab'));
@@ -2267,6 +2400,7 @@ p{text-wrap:pretty}
     next.addEventListener('animationend', () => next.classList.remove('page-fade'), { once: true });
 
     currentPage = target;
+    document.body.dataset.page = target;
     window.scrollTo({ top: 0, behavior: 'instant' });
     updateNavTheme(target);
 
@@ -2278,7 +2412,10 @@ p{text-wrap:pretty}
       );
     });
 
-    history.pushState({ page: target }, '', '#' + target);
+    if (push) history.pushState({ page: target }, '', '#' + target);
+    /* move keyboard focus to the new page so Tab continues from its top */
+    if (!next.hasAttribute('tabindex')) next.setAttribute('tabindex', '-1');
+    next.focus({ preventScroll: true });
   }
 
   /* ─── CLICK DELEGATION ─── */
@@ -2350,10 +2487,35 @@ p{text-wrap:pretty}
   /* ─── INITIAL NAV THEME ─── */
   updateNavTheme('home');
 
+  /* ─── KEYBOARD ACCESS FOR data-nav ─── */
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    if (el.tagName === 'BUTTON') return;
+    if (el.tagName === 'A') { if (!el.hasAttribute('href')) el.setAttribute('href', '#' + el.dataset.nav); return; }
+    if (el.querySelector('[data-nav], a[href], button')) return;   /* card already has its own button */
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'link');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest && e.target.closest('[data-nav]');
+    if (!el || el.tagName === 'A' || el.tagName === 'BUTTON') return;
+    e.preventDefault();
+    el.click();
+  });
+
+  /* ─── DEEP LINK: open the page named in the URL hash ─── */
+  const startPage = location.hash.slice(1);
+  if (startPage && startPage !== 'home' && (startPage === 'lab' || document.getElementById('page-' + startPage))) {
+    history.replaceState({ page: startPage }, '', '#' + startPage);
+    navigate(startPage, false);
+  } else {
+    history.replaceState({ page: 'home' }, '', location.hash || location.pathname);
+  }
+
   /* ─── BACK/FORWARD ─── */
   window.addEventListener('popstate', e => {
-    const page = (e.state && e.state.page) || 'home';
-    navigate(page);
+    const page = (e.state && e.state.page) || location.hash.slice(1) || 'home';
+    navigate(page, false);
   });
 
 })();
