@@ -463,6 +463,21 @@ p{text-wrap:pretty}
 .pf-submit:hover{background:rgba(255,255,255,.86);transform:translateY(-1px)}
 .pf-note{font-size:11.5px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.42)}
 .pf-status{font-size:12.5px;font-weight:400;line-height:1.7;color:#9ce6a8}
+.pa-owner{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.pa-owner summary{cursor:pointer;font-size:11.5px;color:rgba(255,255,255,.55);width:max-content}
+.pa-owner summary:hover{color:#fff}
+.pa-owner summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pa-login{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pa-login-row{display:flex;gap:10px}
+.pa-login-row .pf-input{flex:1;min-width:0}
+.pa-count{font-size:12px;color:rgba(255,255,255,.55);margin:18px 0 8px}
+.pa-item{border-top:1px solid rgba(255,255,255,.12);padding:14px 0}
+.pa-item-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.pa-item-head strong{font-weight:500}
+.pa-item-date{font-size:11.5px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.pa-item a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+.pa-item-msg{margin-top:6px;font-size:13px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.75);white-space:pre-wrap;text-wrap:pretty}
+.pa-item-meta{margin-top:6px;font-size:12px;color:rgba(255,255,255,.6)}
 @media(max-width:640px){
   .partner-page{padding:calc(var(--nav-h) + 40px) var(--pad) 96px}
   .partner-panel{padding:34px 22px 28px}
@@ -2045,6 +2060,18 @@ p{text-wrap:pretty}
       <strong>ไฟล์แนบต้องกดแนบอีกครั้งในหน้าต่างอีเมลที่เปิดขึ้น</strong> (เว็บนี้เป็น static site จึงส่งไฟล์เข้าเซิร์ฟเวอร์เองไม่ได้)<br>
       Sending opens your email app with the message pre-filled — please re-attach the file there.</p>
     </form>
+    <details class="pa-owner" id="paOwner">
+      <summary>ดูรายชื่อที่กรอก / Owner view</summary>
+      <form class="pa-login" id="paLogin">
+        <label class="pf-label" for="paPass">รหัสผ่าน / Password</label>
+        <div class="pa-login-row">
+          <input class="pf-input" type="password" id="paPass" autocomplete="current-password" required/>
+          <button class="pf-file-btn" type="submit">ดูรายชื่อ / Show</button>
+        </div>
+        <p class="pf-status" id="paStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="pa-list" id="paList"></div>
+    </details>
     </div>
   </div>
   <footer>
@@ -2258,6 +2285,72 @@ p{text-wrap:pretty}
       }
     });
     partnerForm.addEventListener('input', e => e.target.classList.remove('invalid'));
+
+    /* Owner view: the password is checked by the Apps Script, never stored here. */
+    const paLogin = document.getElementById('paLogin');
+    const paStatus = document.getElementById('paStatus');
+    const paList = document.getElementById('paList');
+    const paErrors = {
+      'wrong password': 'รหัสไม่ถูกต้อง / Wrong password',
+      'locked': 'ลองผิดหลายครั้ง ล็อกไว้ 15 นาที / Locked for 15 minutes',
+      'not set up': 'ยังไม่ได้ตั้งรหัสใน Apps Script (ADMIN_PASSWORD)'
+    };
+    function paEl(tag, cls, text) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text != null) el.textContent = text;
+      return el;
+    }
+    paLogin.addEventListener('submit', async e => {
+      e.preventDefault();
+      paList.replaceChildren();
+      paStatus.style.color = '#e2725b';
+      if (!PARTNER_ENDPOINT) {
+        paStatus.textContent = 'ยังไม่ได้เชื่อม Google Sheet (PARTNER_ENDPOINT ว่าง) / Sheet not connected yet';
+        return;
+      }
+      const btn = paLogin.querySelector('button');
+      btn.disabled = true;
+      paStatus.style.color = 'rgba(255,255,255,.6)';
+      paStatus.textContent = 'กำลังโหลด… / Loading…';
+      try {
+        const res = await fetch(PARTNER_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'list', password: document.getElementById('paPass').value })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'failed');
+        document.getElementById('paPass').value = '';
+        paStatus.textContent = '';
+        paList.append(paEl('p', 'pa-count', data.rows.length + ' รายการ / entries'));
+        data.rows.forEach(r => {
+          const item = paEl('div', 'pa-item');
+          const head = paEl('div', 'pa-item-head');
+          const who = paEl('span');
+          who.append(paEl('strong', '', r.firstName + ' ' + r.lastName), ' · ');
+          const mail = paEl('a', '', r.email);
+          mail.href = 'mailto:' + encodeURI(r.email);
+          who.append(mail);
+          const d = new Date(r.received);
+          head.append(who, paEl('span', 'pa-item-date', isNaN(d) ? r.received : d.toLocaleString('th-TH')));
+          item.append(head, paEl('p', 'pa-item-msg', r.message));
+          if (r.fileUrl && /^https:\/\/drive\.google\.com\//.test(r.fileUrl)) {
+            const meta = paEl('p', 'pa-item-meta', 'ไฟล์: ');
+            const a = paEl('a', '', r.fileName || 'file');
+            a.href = r.fileUrl; a.target = '_blank'; a.rel = 'noopener';
+            meta.append(a);
+            item.append(meta);
+          }
+          paList.append(item);
+        });
+      } catch (err) {
+        paStatus.style.color = '#e2725b';
+        paStatus.textContent = paErrors[err.message] || 'โหลดไม่สำเร็จ / Could not load';
+      } finally {
+        btn.disabled = false;
+      }
+    });
   }
 
   /* ─── NAV THEME ─── */

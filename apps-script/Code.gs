@@ -28,6 +28,9 @@ function doPost(e) {
 
     var body = JSON.parse(e.postData.contents);
 
+    // Owner view: list every enquiry, password-checked here on the server.
+    if (body.action === 'list') return listEnquiries(body.password);
+
     // Honeypot: bots fill every field, humans never see this one.
     if (body.company) return json({ ok: true });
 
@@ -65,6 +68,39 @@ function doPost(e) {
     console.error(err);
     return json({ ok: false, error: String(err) });
   }
+}
+
+/**
+ * Returns all enquiries, newest first, if the password matches the Script
+ * Property ADMIN_PASSWORD (Project Settings > Script Properties). The password
+ * never lives in the website or the repo. After 5 wrong tries the list locks
+ * for 15 minutes, for everyone.
+ */
+function listEnquiries(password) {
+  var props = PropertiesService.getScriptProperties();
+  var real  = props.getProperty('ADMIN_PASSWORD');
+  if (!real) return json({ ok: false, error: 'not set up' });
+
+  var cache = CacheService.getScriptCache();
+  var fails = Number(cache.get('admin_fails') || 0);
+  if (fails >= 5) return json({ ok: false, error: 'locked' });
+
+  if (String(password || '') !== real) {
+    cache.put('admin_fails', String(fails + 1), 900);
+    Utilities.sleep(800);
+    return json({ ok: false, error: 'wrong password' });
+  }
+  cache.remove('admin_fails');
+
+  var values = sheet().getDataRange().getValues();
+  var rows = values.slice(1).reverse().map(function (r) {
+    return {
+      received: r[0] instanceof Date ? r[0].toISOString() : String(r[0]),
+      firstName: r[1], lastName: r[2], email: r[3], message: r[4],
+      fileName: r[5], fileUrl: r[6]
+    };
+  });
+  return json({ ok: true, rows: rows });
 }
 
 /** Lets you confirm the deployment is live by opening the /exec URL in a browser. */
